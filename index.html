@@ -1,0 +1,709 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قصر أمونة الصيفي 💖✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Cairo', sans-serif;
+    background-image: linear-gradient(135deg, rgba(255, 143, 177, 0.4), rgba(122, 220, 255, 0.4)), url('https://files.catbox.moe/2ggwwp.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    overflow-x: hidden;
+  }
+
+  /* ========== PAGE 1 (Login) ========== */
+  #page1 {
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .profile-wrap {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(45deg, #ff8fa1, #e0aaff, #7adeff);
+    animation: rotate 6s linear infinite;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+  }
+
+  .profile-wrap:hover {
+    transform: scale(1.05);
+  }
+
+  @keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .profile-img {    
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #fff;
+  }
+
+  .profile-caption {
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    font-weight: 600;
+  }
+
+  /* 🔐 Password Container */
+  .password-container {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 30px;
+    padding: 30px 20px;
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+
+  .password-input-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  #passwordInput {
+    width: 100%;
+    padding: 15px 50px 15px 20px;
+    border: 2px solid #fff;
+    border-radius: 25px;
+    text-align: center;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+
+  #passwordInput:focus {
+    border-color: #ff8fa1;
+    box-shadow: 0 0 20px rgba(255, 143, 177, 0.5);
+  }
+
+  .toggle-password {    
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+    user-select: none;
+  }
+
+  .glass-btn {
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 25px;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+
+  .glass-btn:hover { transform: translateY(-2px); }
+  .glass-btn:active { transform: translateY(0); }
+
+  .glass-btn-inner {
+    background: linear-gradient(135deg, #ff8fa1, #ff6b9d);
+    padding: 15px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 15px;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.3);
+    transition: all 0.3s;
+  }
+
+  .glass-btn:hover .glass-btn-inner {
+    box-shadow: 0 6px 20px rgba(255, 107, 157, 0.5);
+    background: linear-gradient(135deg, #ff6b9d, #ff8fa1);
+  }
+
+  .status-msg {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #fff;
+    min-height: 20px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  /* ========== PAGE 2 (Main Dashboard) ========== */  
+  #page2 {
+    display: none;
+    width: 100%;
+    max-width: 600px;
+    animation: slideUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .glass-card h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+  }
+
+  .text-highlight { color: #ffe66d; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .text-pink-bright { color: #ff6b9d; font-weight: 800; }
+
+  .motivational-box {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px 0;
+    border-right: 5px solid #ff6b9d;
+    box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
+  }
+
+  /* 🎭 Mood Meter Section */
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 15px;
+    color: #fff;
+    border-bottom: 2px dashed rgba(255,255,255,0.3);
+    padding-bottom: 10px;
+  }
+
+  .mood-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .mood-btn {
+    background: rgba(255, 255, 255, 0.85);
+    border: none;
+    border-radius: 15px;
+    padding: 12px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #4a4a4a;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+
+  .mood-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(255, 143, 177, 0.3);
+    background: #fff;
+    color: #ff6b9d;
+  }
+
+  /* 🎡 Lucky Wheel */
+  .wheel-container {
+    text-align: center;
+    margin-top: 25px;
+  }
+
+  .wheel-box {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin: 15px auto;
+  }
+
+  /* تصميم الكريديت الدائري المقسم لـ 8 جوائز متساوية (45 درجة لكل جائزة) */
+  .wheel-graphic {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 8px solid #fff;
+    background: conic-gradient(
+      #ff8fa1 0deg 45deg,
+      #7adeff 45deg 90deg,
+      #ffe66d 90deg 135deg,
+      #e0aaff 135deg 180deg,
+      #ffb7b2 180deg 225deg,
+      #b3f5bc 225deg 270deg,
+      #ffc6ff 270deg 315deg,
+      #bdb2ff 315deg 360deg
+    );
+    transition: transform 4.5s cubic-bezier(0.1, 0.8, 0.1, 1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  }
+
+  .wheel-pointer {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 25px solid #ff3366;
+    z-index: 10;
+  }
+
+  .spin-btn {
+    background: #fff;
+    color: #ff6b9d;
+    border: none;
+    padding: 10px 25px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s;
+    font-family: 'Cairo', sans-serif;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  .spin-btn:hover {
+    transform: scale(1.05);
+    background: #ff8fa1;
+    color: #fff;
+  }
+
+  .back-btn {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    margin: 20px auto 0;
+    padding: 0;
+    border: none;    
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .back-btn-inner {
+    background: rgba(255,255,255,0.9);
+    padding: 12px;
+    border-radius: 25px;
+    font-weight: 700;
+    color: #555;
+    border: 2px solid #fff;
+    transition: all 0.3s;
+  }
+
+  .back-btn-inner:hover {
+    background: #fff;
+    color: #ff6b9d;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+  }
+
+  /* 🎬 Animations */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 143, 177, 0.5); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 143, 177, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 143, 177, 0); }
+  }
+
+  .shake { animation: shake 0.4s ease; border-color: #ff6b6b !important; }
+  .pulse { animation: pulse 0.6s ease; border-color: #ff8fa1 !important; }
+
+  .hidden { display: none !important; }
+  .visible { display: block !important; opacity: 1 !important; }
+
+  /* Popup Notification styles */
+  .popup-msg {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+    padding: 25px 30px;
+    border-radius: 25px;
+    color: #333;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    z-index: 1000;
+    border: 2px solid #ff8fa1;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    max-width: 90%;
+    width: 320px;
+  }
+
+  .popup-msg.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .popup-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .popup-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .popup-close {
+    margin-top: 15px;
+    background: #ff8fa1;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+  }
+
+  /* زر التحكم في الصوت الصغير في زاوية الصفحة */
+  .music-control {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 1001;
+    background: rgba(255,255,255,0.8);
+    border: 1px solid #ff8fa1;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+  }
+  .music-control:active { transform: scale(0.9); }
+</style>
+</head>
+<body>
+
+<!-- عنصر الموسيقى الخلفية الصامتة مبدئياً -->
+<audio id="bgMusic" src="https://files.catbox.moe/0bjxfy.mp3" loop></audio>
+
+<!-- زر كتم الصوت اختياري ومخفي حتى الدخول -->
+<div class="music-control" id="musicBtn" onclick="togglePlayMusic()">🎵</div>
+
+<!-- Popup Elements -->
+<div class="popup-overlay" id="popupOverlay" onclick="closePopup()"></div>
+<div class="popup-msg" id="customPopup">
+  <div id="popupText"></div>
+  <button class="popup-close" onclick="closePopup()">أوكيه يا عسل 💖</button>
+</div>
+
+<!-- ========== PAGE 1 (Login) ========== -->
+<div id="page1">
+  <div class="profile-wrap" onclick="showPopup('بخ أنا هنا 😂<br>اتخضيتي يا أمونة؟ 🫣🙈😂')">
+    <img src="https://files.catbox.moe/envoaf.png" alt="Profile" class="profile-img"/>
+  </div>
+  <p class="profile-caption">✨🙈 دوسي على صورتك يا قمر  🙈✨</p>
+  
+  <div class="password-container">
+    <div class="password-input-wrapper">
+      <input type="password" id="passwordInput" placeholder="اكتبي كلمة السر هنا يا سكرة 🤫🔑" autocomplete="off">
+      <span class="toggle-password" onclick="togglePassword()">👁️</span>
+    </div>
+    
+    <button class="glass-btn" onclick="checkPassword()">
+      <div class="glass-btn-inner">✨ دوسي هنا وريني الشطارة يا باشمهندسة 🫣😍 ✨</div>
+    </button>
+    
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
+</div>
+
+<!-- ========== PAGE 2 (Dashboard) ========== -->
+<div id="page2" class="hidden">
+  <div class="profile-wrap" style="margin: 0 auto 20px;" onclick="showPopup('منورة دايماً يا ست البنات  😍💞')">
+    <img src="https://files.catbox.moe/wt4nj0.jpg" alt="Profile 2" class="profile-img"/>
+  </div>
+  
+  <div class="glass-card">
+    <h3>الداعم الأول ليكي ✦ <span class="text-pink-bright">مُعجبك الصامت</span> 👑❤️</h3>
+    
+    <p>أهلاً بيكِ في صفحتك المخصوصة والمميزة يا <span class="text-pink-bright">باشمهندسة المستقبل الفني الأنيق (أمونة)</span>! 💖✨</p>
+    <p>هنا مكان الروقان الملكي، مفيش ضغط، مفيش دراسة، مفيش تالتة ثانوي مؤقتاً.. في بس دلع واهتمام وفصل دماغ من كل ضغوط الدنيا! 🏖️🍹</p>
+    
+    <div class="motivational-box">
+      <p>💡 <span class="text-pink-bright"><strong>رسالة فخر خاصة:</strong></span></p>
+      <p>مبروك نجاحك العظيم في تانية ثانوي وتخطيك ليها بشطارة.. تخصصك الفني المبدع ده دليل على ذكائك العملي وشغفك، وبإذن الله هتكوني باشمهندسة متميزة ومتألقة ومالية مكانك يا سكرة! 🎓🥳💖</p>
+    </div>
+
+    <!-- 🎭 Mood Meter Section -->
+    <div class="section-title">كيف حال مزاج إيمو اليوم؟ 🫣</div>
+    <div class="mood-buttons">
+      <button class="mood-btn" onclick="triggerMood('angry')">قطة غضبانة 😤</button>
+      <button class="mood-btn" onclick="triggerMood('chill')">رايقة وعايزة عصير 🍹</button>
+      <button class="mood-btn" onclick="triggerMood('tired')">كسلانة وبحب النوم 🛌</button>
+      <button class="mood-btn" onclick="triggerMood('smart')">مهندسة عبقرية 🛠️✨</button>
+    </div>
+
+    <!-- 🎡 Lucky Wheel Section -->
+    <div class="wheel-container">
+      <div class="section-title">عجلة الحظ لروقان أمونة الملكي 🎡</div>
+      <p style="font-size: 13px; opacity: 0.9;">لفي العجلة عشان نحدد جدول الروقان لليوم! 😍</p>
+      <div class="wheel-box">
+        <div class="wheel-pointer"></div>
+        <div class="wheel-graphic" id="wheel"></div>
+      </div>
+      <button class="spin-btn" onclick="spinWheel()">لفي العجلة يا عيوني 💞</button>
+      <p id="wheelResult" style="margin-top:15px; font-weight:700; min-height: 50px; color:#ffe66d; font-size:15px;"></p>
+    </div>
+
+    <br>
+    <p style="text-align: center;">✨ اضحكي بقى عشان الضحكة بتنور الدنيا يا روحي! ✨ 😉💋🌹</p>  
+  </div>
+  
+  <button class="back-btn" onclick="goBack()">
+    <div class="back-btn-inner">⟵ ارجعي الصفحة الرئيسية</div>
+  </button>
+</div>
+
+<script>
+// التحكم بالموسيقى
+const music = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+
+function playMusic() {
+  music.play().then(() => {
+    musicBtn.style.display = 'flex';
+    musicBtn.textContent = '🎵';
+  }).catch((err) => {
+    console.log("لم يتم تشغيل الصوت تلقائياً بسبب سياسات المتصفح: ", err);
+  });
+}
+
+function togglePlayMusic() {
+  if (music.paused) {
+    music.play();
+    musicBtn.textContent = '🎵';
+  } else {
+    music.pause();
+    musicBtn.textContent = '🔇';
+  }
+}
+
+// 👁️ إظهار/إخفاء الباسورد
+function togglePassword() {
+  const input = document.getElementById('passwordInput');
+  const toggle = document.querySelector('.toggle-password');
+  input.type = input.type === 'password' ? 'text' : 'password';
+  toggle.textContent = input.type === 'password' ? '👁️' : '🙈';
+  input.focus();
+}
+
+// 🔐 التحقق من الباسورد (دلع مخصص لإيمان)
+function checkPassword() {
+  const input = document.getElementById('passwordInput');
+  const pwd = input.value.trim().toLowerCase();
+  
+  // كلمات السر المقبولة لـ إيمان
+  const valid = [
+    'إيمان', 'امون', 'امونة', 'أمونة', 'إيمو', 'سكرة', 'امورتي', 'eman', 'emo', 'باشمهندسة', 'المهندسة', 'يا قمر'
+  ];
+  
+  if (!pwd) {
+    showStatus('اكتبي كلمة السر الأول يا ذكية 😂', 'error');
+    shake(input);
+    return;
+  }
+  
+  if (valid.includes(pwd)) {
+    showStatus('أحسنتي يا عيون قلبي! 🎉 جاري دخول قصرك الصيفي...', 'success');
+    input.classList.add('pulse');
+    
+    // تشغيل الأغنية فوراً عند الضغط بنجاح
+    playMusic();
+    
+    setTimeout(() => {
+      document.getElementById('page1').style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('page1').classList.add('hidden');
+        document.getElementById('page2').classList.remove('hidden');
+        document.getElementById('page2').classList.add('visible');
+        showPopup('مرحباً بملكة الصيف وباشمهندسة المستقبل الأنيقة! نورتي مكانك المخصوص يا سكرة 👑💖🍹');
+      }, 300);
+    }, 800);
+  } else {
+    showStatus('غلط يا سكرة 🤯 حاولي تاني! 😂', 'error');
+    shake(input);
+    input.value = '';
+    input.focus();
+  }
+}
+
+// 💬 عرض حالة التحقق
+function showStatus(msg, type) {
+  const el = document.getElementById('statusMsg');
+  el.textContent = msg;
+  el.className = 'status-msg';
+  if (type === 'error') el.style.color = '#ff6b6b';
+  if (type === 'success') el.style.color = '#7adeff';
+  setTimeout(() => { el.textContent = ''; }, 3500);
+}
+
+// 📳 اهتزاز عند الخطأ
+function shake(el) {
+  el.classList.add('shake');
+  setTimeout(() => el.classList.remove('shake'), 400);
+}
+
+// 💬 إظهار البوب أب المخصص (بديل الـ alert)
+function showPopup(text) {
+  document.getElementById('popupText').innerHTML = text;
+  document.getElementById('popupOverlay').classList.add('active');
+  document.getElementById('customPopup').classList.add('active');
+}
+
+function closePopup() {
+  document.getElementById('popupOverlay').classList.remove('active');
+  document.getElementById('customPopup').classList.remove('active');
+}
+
+// 🎭 نظام مؤشر المزاج (ردود دافئة ومخصصة)
+function triggerMood(mood) {
+  let message = "";
+  switch(mood) {
+    case 'angry':
+      message = "حتى وأنتِ غضبانة ومكشرة بتفضلي قمر وعسل جداً! 😤💖 مينفعش القطة الجميلة دي تزعل ثانية واحدة.. يلا اضحكي بقى! 🥺💕";
+      break;
+    case 'chill':
+      message = "أجمل روقان لعيون ملكة الصيف! 🍹🏖️ العصير المثلج وصل فوراً لزوم الاستجمام والراحة التامة!";
+      break;
+    case 'tired':
+      message = "النوم ثم النوم والدلال الملكي! 🛌💤 نامي وارتاحي يا قلبي، الإجازة اتعملت عشان باشمهندستنا تفصل دماغها خالص ✨";
+      break;
+    case 'smart':
+      message = "فخور بيكي وبذكائك الفني العملي والمبدع! 🛠️🎨 الشطارة والجمال اتجمعوا فيكي يا باشمهندسة المستقبل الأنيق 👑💖";
+      break;
+  }
+  showPopup(message);
+}
+
+// 🎡 لولبة عجلة الحظ للروقان بـ 8 جوائز مميزة ومضحكة
+let currentRotation = 0;
+let isSpinning = false;
+function spinWheel() {
+  if (isSpinning) return;
+  isSpinning = true;
+  
+  const wheel = document.getElementById('wheel');
+  const resultText = document.getElementById('wheelResult');
+  resultText.textContent = "جاري تدوير الحظ السعيد... 🎲✨";
+  
+  const extraSpins = 6 + Math.floor(Math.random() * 4); // 6 to 9 full spins
+  const degrees = Math.floor(Math.random() * 360);
+  currentRotation += (extraSpins * 360) + degrees;
+  
+  wheel.style.transform = `rotate(${currentRotation}deg)`;
+  
+  // تحديد النتيجة بناءً على زاوية النهاية (8 أقسام متساوية كل منها 45 درجة)
+  const normalizedAngle = (360 - (currentRotation % 360)) % 360; 
+  let prize = "";
+  
+  if (normalizedAngle >= 0 && normalizedAngle < 45) {
+    prize = "شرب كوب عصير مانجو مثلج فوراً لزوم الانتعاش! 🍹";
+  } else if (normalizedAngle >= 45 && normalizedAngle < 90) {
+    prize = "أخذ قيلولة ملكية مريحة لمدة 3 ساعات كاملة 🛌💤";
+  } else if (normalizedAngle >= 90 && normalizedAngle < 135) {
+    prize = "انكشي وضايقي اللي حواليكي بـ لمضتك الجميلة 😈😂";
+  } else if (normalizedAngle >= 135 && normalizedAngle < 180) {
+    prize = "أكل قطعة شيكولاتة لذيذة لرفع هرمونات السعادة 🍫😋";
+  } else if (normalizedAngle >= 180 && normalizedAngle < 225) {
+    prize = "جولة تسوق سريعة أو تصفح فساتين أنيقة أونلاين 👗✨";
+  } else if (normalizedAngle >= 225 && normalizedAngle < 270) {
+    prize = "خناقة سريعة مع أي حد لتفريغ طاقة 'القطة الغضبانة' 😤🤣";
+  } else if (normalizedAngle >= 270 && normalizedAngle < 315) {
+    prize = "سماع أغنيتك المفضلة الآن والرقص والدندنة عليها في الأوضة 🎶💃";
+  } else {
+    prize = "طلب وجبة دليفري بتحبيها فوراً على حساب المعجب السري 🍔🍕";
+  }
+  
+  setTimeout(() => {
+    resultText.innerHTML = `🌟 المهمة المقترحة اليوم: <br><span class="text-highlight">${prize}</span>`;
+    isSpinning = false;
+  }, 4500);
+}
+
+// ↩️ الرجوع للصفحة الأولى
+function goBack() {
+  music.pause();
+  musicBtn.style.display = 'none';
+  document.getElementById('page2').classList.add('hidden');
+  document.getElementById('page2').classList.remove('visible');
+  document.getElementById('page1').classList.remove('hidden');
+  document.getElementById('page1').style.opacity = '1';
+  document.getElementById('passwordInput').value = '';
+  document.getElementById('passwordInput').focus();
+}
+
+// ⌨️ دعم زر Enter
+document.getElementById('passwordInput').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') checkPassword();
+});
+
+// 🎯 تركيز تلقائي عند الفتح
+window.onload = () => document.getElementById('passwordInput').focus();
+</script>
+</body>
+</html>
